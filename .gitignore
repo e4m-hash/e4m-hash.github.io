@@ -19,6 +19,8 @@
 !/tests/
 /tests/*
 !/tests/test_public_boundary.py
+/reference
+
 
 # 공개 소스 안의 로컬 상태·캐시·편집기 백업도 제외한다.
 **/__pycache__/
