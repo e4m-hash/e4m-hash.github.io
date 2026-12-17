@@ -1,10 +1,52 @@
 # Bacteria
 
-## Taxonomy
+## WGS와 Metagenomics
 
+Shotgun metagenomics에서는 한 시료 안에 섞인 여러 생물의 DNA 조각을 읽습니다.
+짧은 염기서열 하나를 리드라고 합니다.
+리드의 서열을 참조 정보와 비교해 어떤 미생물이나 유전자가 있는지 추정할 수 있습니다.
 
-## Funtional
-Bacterial functional profile은 세균 군집이나 세균 유전체를 특정 기능 단위별로 정량화한 프로파일
+![한 시료에서 읽은 여러 DNA 조각이 프로파일 한 행으로 요약됩니다.](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/001-02-reads.png)
+
+### 분석 단위의 변화
+
+FASTQ에는 리드별 염기서열과 품질 점수가 들어 있습니다.
+Taxonomy Profile은 한 시료의 여러 리드를 종합해 미생물 분류군별 풍부도를 정리합니다.
+현재 모델의 한 행은 한 시료에서 얻은 프로파일입니다.
+시료당 리드가 많아지면 측정 정보가 늘어나지만 참여자 수는 그대로입니다.
+
+## Taxonomy Profile
+
+Taxonomy는 미생물을 분류하는 체계입니다.
+같은 속(genus)에 여러 species가 포함될 수 있어 분류 수준을 맞춰야 열의 의미가 같습니다.
+
+![두 시료의 species B 비율은 모두 30%입니다.](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/002-03-composition.png)
+
+| 시료 | species A | species B | species C |
+|---|---:|---:|---:|
+| S1 | 0.6 | 0.3 | 0.1 |
+| S2 | 0.2 | 0.3 | 0.5 |
+
+두 시료에서 B의 상대 비율은 같습니다.
+미생물의 전체량이 다르면 B의 절대량은 달라질 수 있습니다.
+다른 코호트에서 C가 표에 없는 경우는 C 열이 있고 측정값이 0인 경우와 구분합니다.
+
+## Functional Profile
+
+Taxonomy Profile이 어떤 미생물이 얼마나 있는지 보여 준다면 Functional Profile은 유전자군이나 대사 경로가 얼마나 관측되는지 요약합니다.
+
+![서로 다른 species에서 같은 유전자 기능이 관측되는 예](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/003-04-function.png)
+
+### 서로 다른 조성에서 비슷한 기능
+
+시료 A에는 특정 유전자를 가진 species X가 많고 시료 B에는 같은 기능을 가진 species Y가 많다고 가정합니다.
+두 시료의 species 구성은 달라도 해당 유전자군의 풍부도는 비슷할 수 있습니다.
+
+DNA에서 추정한 기능은 반응이 일어날 잠재력을 나타냅니다.
+실제 발현과 반응 속도에는 기질의 공급과 환경도 관여합니다.
+현재 Franzosa 모델의 입력 열은 species 조성입니다.
+
+### 기능 단위별 정량화
 
 ```text
                 Sample 1   Sample 2   Sample 3
@@ -89,7 +131,6 @@ UniRef90_A0A123|unclassified
 - unstratified: 군집 전체
 - stratified: taxon별 기여량
 
-
 Gene-family abundance는 유전자 길이를 보정한 RPK 단위
 이후 CPM 또는 relative abundance로 정규화할 수 있다.
 
@@ -131,7 +172,6 @@ pathway abundance는 100에 가까워지는 것이 아니라
 
 - `pathabundance`: pathway가 얼마나 많은가
 - `pathcoverage`: pathway 구성요소가 얼마나 충분히 검출되었는가
-
 
 abundance가 낮아도 coverage가 상대적으로 높을 수 있고
 특정 구성 유전자가 많이 검출되어도 pathway 전체 coverage는 낮을 수 있다.
@@ -439,3 +479,9 @@ SAM -> GPA.py -> 종별 상대 풍부도(%) (.rc)
 배양 기반이라 배양이 안 되는 진균은 빠질 수 있다.
 
 - 고유 유전자 의존: 고유 유전자가 거의 없는 매우 가까운 종들은 분해능이 떨어질 수 있다.
+
+## 참고 자료
+
+- [WGS와 Metagenomics 그림 원본](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/004-02-reads.excalidraw)
+- [Taxonomy Profile 그림 원본](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/005-03-composition.excalidraw)
+- [Functional Profile 그림 원본](../../../attachments/domain/bioinformatics/omics/WholeMetaGenome/006-04-function.excalidraw)

@@ -1,0 +1,11 @@
+title: 모델 구조
+nav:
+  - index.md
+  - 1D CNN.md
+  - RNN과 GRU 및 LSTM.md
+  - 그래프 신경망.md
+  - Residual MLP.md
+  - TabM.md
+  - Autoencoder.md
+  - Foundation Model.md
+  - ...

@@ -1,0 +1,9 @@
+title: 신경망 학습
+nav:
+  - index.md
+  - 순전파와 출력층.md
+  - 역전파.md
+  - 드롭아웃.md
+  - BatchNorm과 LayerNorm.md
+  - 다중 출력 회귀와 Multi-task Learning.md
+  - ...

@@ -2,7 +2,7 @@ nav:
   - 홈: index.md
   - projects
   - notes
-  - domain
+  - 도메인: domain
   - papers
-  - blog
   - about.md          # 첫 H1 "소개" 사용
+  - ...

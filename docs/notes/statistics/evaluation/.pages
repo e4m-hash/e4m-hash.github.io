@@ -1,0 +1,14 @@
+title: 모델 성능을 읽는 통계
+nav:
+  - index.md
+  - 기술통계와 데이터 분포.md
+  - 공분산과 상관관계.md
+  - Pearson과 Spearman.md
+  - 가설검정과 p-value.md
+  - 순열검정과 Null distribution.md
+  - Bootstrap과 신뢰구간.md
+  - 교차검증과 OOF prediction.md
+  - 다중검정과 FDR.md
+  - 모델 성능 차이와 Δρ.md
+  - 메타분석과 연구 간 이질성.md
+  - ...

@@ -25,5 +25,5 @@ tags:
 
 ## 연결
 
-- [[Stack|ML Engineer Skill Stack]]
+- ML Engineer Skill Stack
 - [[docs/notes/ai/machine-learning/engineering/index|ML Engineering]]

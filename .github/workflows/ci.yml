@@ -24,18 +24,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0   # RSS 플러그인이 글의 git 날짜를 올바르게 읽도록 전체 이력 확보
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.13"
+      - name: Check public boundary
+        run: python3 scripts/check_public_boundary.py --staged
+      - name: Test public boundary checker
+        run: python3 -B -m unittest discover -s tests
       - name: Install dependencies
         run: >-
           python -m pip install
           mkdocs-material==9.7.7
           mkdocs-awesome-pages-plugin==2.10.1
           mkdocs-roamlinks-plugin==0.3.2
-          mkdocs-rss-plugin==1.19.0
       - name: Build site
         run: mkdocs build --clean
       - name: Configure GitHub Pages

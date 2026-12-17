@@ -6,7 +6,7 @@ Python-Markdown(및 pymdownx.arithmatex / tables 확장)은 빈 줄로 블록을
 (`processHtmlClass: "arithmatex"`)가 끝내 렌더링하지 않으므로, 모든 `$$` 가
 arithmatex 디스플레이 블록으로 인식되도록 보장하는 것이 무결성의 핵심이다.
 
-이 hook은 빌드 시 마크다운을 받아 다음만 보정한다(수식 텍스트 내용은 변경하지
+on_page_markdown은 빌드 시 마크다운을 받아 다음을 보정한다(수식 텍스트 내용은 변경하지
 않음 — 빈 줄 삽입과 `$$` 블록 외곽 들여쓰기 제거만 수행):
 
   1. 디스플레이 수식 블록(여는 `$$` ~ 닫는 `$$`) 앞뒤에 빈 줄 보장.
@@ -23,6 +23,10 @@ arithmatex 디스플레이 블록으로 인식되도록 보장하는 것이 무�
 """
 
 import re
+from collections import defaultdict
+from html import escape
+from html.parser import HTMLParser
+from urllib.parse import unquote, urljoin, urlsplit
 
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 _TABLE_ROW = re.compile(r"^\s*\|")
@@ -118,3 +122,99 @@ def on_page_markdown(markdown, **kwargs):
         out.append(line)
 
     return "\n".join(out)
+
+
+# 모든 공개 페이지의 Markdown 변환과 링크 해석이 끝난 뒤 탐색 요소를 만든다.
+_STATUS = {
+    "completed": "완료", "active": "진행 중", "in-progress": "진행 중", "planned": "계획",
+}
+_KINDS = {"research": "연구 설계", "workflow": "워크플로"}
+
+
+def _project_card(project, home):
+    meta = project.meta
+    stack = meta.get("stack") or meta.get("focus") or []
+    tools = " · ".join(map(str, stack)) if isinstance(stack, list) else str(stack)
+    status = _STATUS.get(str(meta.get("status")), "프로젝트")
+    return (
+        f'<a class="project-card" href="{escape(project.file.url_relative_to(home.file))}">'
+        f'<span>{status}</span>'
+        f'<strong>{escape(project.title)}</strong>'
+        f'<p>{escape(str(meta.get("description") or ""))}</p>'
+        f'<small>{escape(tools)}</small></a>'
+    )
+
+
+class _PageLinks(HTMLParser):
+    def __init__(self, url):
+        super().__init__()
+        self.base = "/" + url
+        self.targets = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        if href and not href.startswith(("#", "//")) and not urlsplit(href).scheme:
+            self.targets.add(unquote(urlsplit(urljoin(self.base, href)).path))
+
+
+def _page_list(title, pages, current):
+    if not pages:
+        return ""
+    items = "".join(
+        f'<li><a href="{escape(p.file.url_relative_to(current.file))}">'
+        f'{escape(p.title)}</a></li>'
+        for p in sorted(pages, key=lambda p: (p.title, p.url))
+    )
+    return f'<section class="note-links"><h2>{title}</h2><ul>{items}</ul></section>'
+
+
+def on_env(env, *, config, files):
+    pages = [f.page for f in files.documentation_pages() if f.page and f.page.content]
+    by_url = {"/" + unquote(p.url): p for p in pages}
+    incoming = defaultdict(list)
+    featured = []
+    collections = {kind: [] for kind in _KINDS}
+    for page in pages:
+        kind = str(page.meta.get("type"))
+        if kind == "project" and page.meta.get("featured") is True:
+            featured.append(page)
+        if kind in collections and page.file.src_uri != "notes/index.md":
+            collections[kind].append(page)
+        # 홈과 섹션 목차의 전체 링크가 모든 노트의 역링크에 반복되지 않도록 한다.
+        if page.file.src_uri.endswith("/index.md") or page.is_homepage:
+            continue
+        links = _PageLinks(page.url)
+        links.feed(page.content)
+        for url in links.targets:
+            target = by_url.get(url)
+            if target and target is not page:
+                incoming[target.url].append(page)
+
+    for page in pages:
+        if page.is_homepage:
+            cards = "".join(_project_card(p, page) for p in sorted(featured, key=lambda p: p.url))
+            grid = f'<div class="project-grid">{cards}</div>' if cards else ""
+            page.content = (
+                '<div class="portfolio-home"><div class="home-field">ML Engineering · Bioinformatics</div>'
+                + page.content.replace("<!-- featured-projects -->", grid, 1) + "</div>"
+            )
+            continue
+        if page.file.src_uri == "notes/index.md":
+            listed = _PageLinks(page.url)
+            listed.feed(page.content)
+            for kind, label in _KINDS.items():
+                others = [p for p in collections[kind] if "/" + unquote(p.url) not in listed.targets]
+                page.content += _page_list(label, others, page)
+        kind = str(page.meta.get("type"))
+        if kind in _KINDS:
+            status = _STATUS.get(str(page.meta.get("status")))
+            caption = _KINDS[kind] + (f" · {status}" if status else "")
+            page.content = f'<div class="home-field">{caption}</div>' + page.content
+        tags = page.meta.get("tags")
+        if isinstance(tags, list) and tags:
+            labels = "".join(f'<span>#{escape(str(t).lstrip("#"))}</span>' for t in tags)
+            page.content += f'<div class="note-tags">{labels}</div>'
+        page.content += _page_list("이 문서를 참조한 노트", incoming[page.url], page)
+    return env

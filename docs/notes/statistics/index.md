@@ -1,7 +1,7 @@
 # 통계 분석 (Statistics)
 
 생물통계(biostatistics)와 데이터 분석을 위한 통계 노트입니다.
-이론(강의 정리)과 실습을 나누어 정리합니다.
+강의 이론과 실습, 예측 모델의 성능을 해석하는 방법을 정리합니다.
 
 ## 이론 (Theory)
 
@@ -26,6 +26,10 @@
 
 - [OR 의 분산 유도](<practice/Prove/OR 의 분산 유도.md>)
 - [RR 의 분산 유도](<practice/Prove/RR 의 분산 유도.md>)
+
+## 예측 모델 평가
+
+- [모델 성능을 읽는 통계](evaluation/index.md)
 
 ## 정리 예정 / 진행 중
 

@@ -9,4 +9,9 @@ nav:
   - RAG.md
   - VectorDB.md
   - Ollama + WebUI: "Ollama + Webui.md"   # H1 은 "Setup"
+  - foundations
+  - training
+  - architectures
+  - pytorch
+  - wgs-metabolite
   - ...

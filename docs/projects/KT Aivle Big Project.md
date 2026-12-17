@@ -2,6 +2,8 @@
 type: project
 status: completed
 featured: true
+description: SH 공공임대주택 공고를 수집하고 과거 데이터로 예상 커트라인을 보여 주는 웹 서비스를 팀으로 개발했습니다.
+stack: [CatBoost, Spring, React]
 position: supporting
 focus:
   - data-collection
@@ -58,9 +60,9 @@ flowchart LR
 - [ML 저장소](https://github.com/e4m98/Aivle_machine)
 - [Spring 저장소](https://github.com/e4m98/AivleBigSpring)
 - [React 저장소](https://github.com/e4m98/AivleBigReact)
-- [과제 정의서 1](001-AI_19조_조별과제정의서-1.png)
-- [과제 정의서 2](002-AI_19조_조별과제정의서-2.png)
-- [과제 정의서 3](003-AI_19조_조별과제정의서-3.png)
+- [과제 정의서 1](../attachments/projects/KT-Aivle-Big-Project/001-001-AI_19조_조별과제정의서-1.png)
+- [과제 정의서 2](../attachments/projects/KT-Aivle-Big-Project/002-002-AI_19조_조별과제정의서-2.png)
+- [과제 정의서 3](../attachments/projects/KT-Aivle-Big-Project/003-003-AI_19조_조별과제정의서-3.png)
 
 ## 한계
 

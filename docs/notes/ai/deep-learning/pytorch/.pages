@@ -1,0 +1,10 @@
+title: PyTorch
+nav:
+  - index.md
+  - Tensor와 차원.md
+  - Dataset과 DataLoader.md
+  - nn.Module과 층 구성.md
+  - Autograd와 기울기.md
+  - 학습 루프와 평가.md
+  - 모델 저장과 예측 복원.md
+  - ...

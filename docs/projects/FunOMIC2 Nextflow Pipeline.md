@@ -2,6 +2,8 @@
 type: project
 status: completed
 featured: true
+description: FunOMIC2 분석을 Nextflow 모듈로 나누고, 실패한 단계부터 다시 실행할 수 있도록 구성했습니다.
+stack: [Nextflow DSL2, Docker, Apptainer]
 position: supporting
 focus:
   - data-pipeline

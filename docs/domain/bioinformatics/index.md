@@ -18,6 +18,8 @@ ML 프로젝트의 입력 데이터와 제약을 설명하는 domain layer입니
 
 ## OMICs
 
+[미생물과 대사체 측정](omics/index.md)
+
 - [16S rRNA](<omics/16s rRNA.md>) — amplicon sequencing
 - [Whole Metagenome](omics/WholeMetaGenome.md) — shotgun metagenomics
 - [single-cell RNA](omics/singlecell-RNA.md) — single-cell transcriptomics

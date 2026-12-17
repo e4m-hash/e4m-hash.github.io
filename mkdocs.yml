@@ -1,11 +1,13 @@
-site_name: BEAK HEESUN | ML Engineer Portfolio
-site_description: Scale, reliability, and production readiness for reproducible ML systems
+site_name: 백희선 · ML Engineering
+site_description: 미생물 데이터 분석과 예측 모델 검증에 관한 백희선의 프로젝트, 워크플로와 학습 노트
 site_url: https://e4m-hash.github.io
+docs_dir: docs
 
 # Obsidian 첨부 폴더는 이미지 보관용 — .md 가 들어와도 페이지로 빌드되지 않도록 제외
 # (이미지 등 비-마크다운 파일은 정상 복사되어 노트에서 참조됨)
 exclude_docs: |
   **/attachments/*.md
+  **/attachments/**/*.md
 
 # 내부 링크가 깨지면(404) 빌드 로그에 경고로 드러나도록 검증 활성화
 validation:
@@ -21,27 +23,37 @@ validation:
 theme:
     name: 'material'
     language: ko
+    font: false
+    icon:
+      logo: material/graph-outline
     features:
+      - navigation.tabs
+      - navigation.tabs.sticky
+      - navigation.top
+      - navigation.tracking
+      - toc.follow
+      - search.highlight
+      - content.code.copy
       - navigation.indexes   # 폴더의 index.md 를 그 섹션의 랜딩 페이지로
     palette:
 
     # Light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: black
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/toggle-switch-off-outline
-        name: Switch to dark mode
+        name: 어두운 테마로 전환
 
     # Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: white
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/toggle-switch
-        name: Switch to light mode
+        name: 밝은 테마로 전환
 
 # Obsidian 호환: 빌드 시 $$ 수식 블록·표 주위에 빈 줄을 보장해 블록 인식 오류 방지
 hooks:
@@ -78,16 +90,14 @@ plugins:
   - search
   - awesome-pages   # nav 자동 생성 + 폴더별 .pages 로 순서/제목 제어
   - roamlinks
-  - blog
-  - rss:
-      match_path: blog/posts/.*
-      date_from_meta:
-        as_creation: date
-      categories:
-        - categories
-        - tags
+
+extra_css:
+  - https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css
+  - https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap
+  - stylesheets/portfolio.css
 
 extra_javascript:
+  - javascripts/reading.js
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
   - https://unpkg.com/mermaid@11.17.0/dist/mermaid.min.js

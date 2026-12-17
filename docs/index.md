@@ -1,32 +1,24 @@
-# ML Engineer Portfolio
+---
+hide:
+  - toc
+---
 
-대규모 원시 데이터를 재현 가능한 feature로 만들고, 누수를 통제해 모델을 평가한 뒤,
-versioned artifact와 API로 운영 환경까지 연결하는 ML Engineer를 목표로 합니다.
+# 미생물 데이터에서 예측 모델까지
 
-현재까지 확인한 프로젝트를 세 가지 기준으로 정리합니다.
+안녕하세요. 백희선입니다. BDLS Lab에서 미생물 데이터를 분석합니다.
+같은 입력으로 분석을 재현하고, 새로운 코호트에서 예측 모델을 검증하는 방법을 공부합니다.
 
-| 기준 | 질문 | 현재 근거 |
-| --- | --- | --- |
-| Scale | 큰 파일과 고차원 feature를 제한된 자원에서 처리할 수 있는가 | [[FunOMIC2 Nextflow Pipeline]], Nextflow, container |
-| Reliability | 데이터 계약, split, 재현성과 실패 복구를 설명할 수 있는가 | [[FunOMIC2 Nextflow Pipeline]], workflow 재시작 |
-| Production Readiness | 학습 결과를 애플리케이션과 연결할 수 있는가 | [[KT Aivle Big Project]] |
+## 대표 프로젝트
 
-## Projects
+<!-- featured-projects -->
 
-- [[FunOMIC2 Nextflow Pipeline]] — 원시 데이터 workflow, container, 실패 지점 재시작
-- [[KT Aivle Big Project]] — 데이터 수집, tabular ML, 애플리케이션 연동
-- [[KLAS Macro]] — 반복 업무 자동화와 사용자 도구 개발
+[프로젝트 전체 보기](projects/index.md)
 
-→ [프로젝트 전체 보기](projects/index.md)
+## 연구와 학습 노트
 
-## Knowledge Base
+- [WGS 대사체 예측](notes/ai/deep-learning/wgs-metabolite/index.md) — 미생물 종별 풍부도로 대사체를 예측하는 과정을 수학 기초부터 PyTorch 구현까지 따라갑니다.
+- [워크플로와 재현성](notes/pipeline/index.md) — 데이터 처리 단계와 실행 환경을 기록하고 중단한 분석을 재개하는 방법을 정리합니다.
+- [통계와 모델 평가](notes/statistics/evaluation/index.md) — 교차검증에서 얻은 예측값을 해석하고 모델 간 성능 차이를 비교합니다.
+- [ML Engineering](notes/ai/machine-learning/engineering/index.md) — 데이터 검증부터 모델 서빙과 모니터링까지 구현 기준을 정리합니다.
 
-- [ML Engineering](notes/ai/machine-learning/engineering/index.md) — pipeline, evaluation, serving, monitoring
-- [AI](notes/ai/index.md) — 모델과 학습 방법
-- [Statistics](notes/statistics/index.md) — 검증과 해석의 기반
-- [Domain / Bioinformatics](domain/bioinformatics/index.md) — 분석 데이터와 도메인 제약
-
-## More
-
-- [소개](about.md)
-- [블로그](blog/index.md)
+[학습 노트 전체 보기](notes/index.md) · [논문 리뷰](papers/index.md) · [소개와 이력](about.md)

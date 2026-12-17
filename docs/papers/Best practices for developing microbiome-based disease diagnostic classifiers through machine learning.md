@@ -7,7 +7,7 @@ created: 2025-09-04
 description: "The human gut microbiome, crucial in various diseases, can be utilized to develop diagnostic models through machine learning (ML). The specific tools and parameters used in model construction such as data preprocessing, batch effect removal and ..."
 ---
 # PDF
-[[001-분자생물학특론-5.21.pdf]]
+[[001-001-분자생물학특론-5.21.pdf]]
 
 # Title
 
